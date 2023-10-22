@@ -12,6 +12,9 @@ RECONNAISSANCE
 4. [SUBDOMAIN](#sub)
 5. [REVERSE IP x DNS LOOKUP](#reverse)
 6. [SCAN](#scan)
+  1. PORTS
+  2. VULN
+  3. URL
 7. OSINT
 8. [ARCHIVES](#cache)
 9. [SOURCE CODE](#src)
