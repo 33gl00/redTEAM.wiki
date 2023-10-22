@@ -1,8 +1,6 @@
 ![radar](https://github.com/33gl00/redTEAM/assets/148620820/52e25798-0031-4cca-b596-a2f10eac6198)
 
 # REDTEAM
-RECONNAISSANCE
-
 
 ## STEPS
 
@@ -12,10 +10,10 @@ RECONNAISSANCE
 4. [SUBDOMAIN](#sub)
 5. [REVERSE IP x DNS LOOKUP](#reverse)
 6. [SCAN](#scan)
-  1. PORTS
-  2. VULN
-  3. URL
-7. OSINT
+    1. [PORTS](#nmap)
+    2. [VULN](#vuln)
+    3. [URL](#url)
+7. [OSINT](#osint)
 8. [ARCHIVES](#cache)
 9. [SOURCE CODE](#src)
 10. [IMAGES ET METADATA](#meta)
@@ -107,7 +105,7 @@ curl https://api.hackertarget.com/reverseiplookup/?q=42.42.42.42
 
 ### 6 - SCAN  <a name="scan"></a>
 
-#### PORTS
+#### PORTS <a name="nmap"></a>
 ##### Nmap
 ###### Usage
 
@@ -126,12 +124,11 @@ sudo nmap -sVC -Pn -p- -t0 -T5 42.42.42.42 -oA scanREPORT
 * IPs from file : `-iL fichier.txt`
 <img width="893" alt="MEMO_NMAP_OPTION" src="https://github.com/33gl00/redTEAM/assets/148620820/51d14c11-11ce-493c-97f1-7f0075f6bb98">
 
-* GUI : `sudo apt install zenmap`
-
-###### PORTS
 * TOP 100 ports : `-F`
 * TOP N ports : `--top-ports=1042`
 * Check all ports : `-p-` or `-p 1-65535`
+###### GUI
+ `sudo apt install zenmap`
 
 ###### MODE
 * No ping discovery : `-P0` or `-Pn` 
@@ -155,46 +152,55 @@ sudo nmap -sVC -Pn -p- -t0 -T5 42.42.42.42 -oA scanREPORT
 * 0nly TCP FIN bit : `-sF 192.168.1.1`
 * Drapeaux FIN, PSH et URG : `-sX 192.168.1.1` (arbe de noel)
 
-#### VULN
+#### VULN <a name="vuln"></a>
 
 ##### Nikto
 ```
 target=42.42.42.42; nikto -h http://$target:80 | tee $target-nikto
 ```
 ##### SkipFish
-Scanner de vulnérabilité pour les sites web, il est open-source et est développé en C par Google
-
-* basic scan
+Scanner de vulnérabilité pour les sites web, il est open-source et est développé en C par Google   
+   
+Basic scan :   
 ```
 skipfish -o out_dir https://www.eegloo.net
 ```
-* With cookie to access authentificated pages
+With cookie to access authentificated pages   
 ```
 skipfish -o out_dir -I urls_to_scan -X urls_not_to_scan -C cookie1=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -C cookie2=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  https://www.eegloo.net
 ```
 
-#### URL
+#### URL <a name="url"></a>
 ##### DirSearch
 
 [src](https://github.com/maurosoria/dirsearch)
 ```python
 python3 dirsearch.py -e* --exclude-status=404 -w '<dico>' -u https://eegloo.net --random-agent -o <output file>
 ```
-##### WP scan
-[src](https://github.com/)
+##### WordPress
+###### Version
+`CTRL + u`  
+`CTRL + f`  
+`wordpress?ver=`  
+   
+###### WPscan
+[/WPscanteam/WPscan](https://github.com/)
 ```
 target=10.0.0.1; wpscan --url http://$target:80 --enumerate u,t,p | tee $target-wpscan-enum
-```
+  ```
+###### CVscan
+[src](https://github.com/)
+
 #### LFI
 
 [memo](https://book.hacktricks.xyz/pentesting-web/file-inclusion)
 
 ***
 
-### 7 - OSINT  
+### 7 - OSINT   <a name="osint"></a>
 
 
-
+[osint.industries](https://osint.industries/)
 
 ***
 
@@ -208,49 +214,90 @@ target=10.0.0.1; wpscan --url http://$target:80 --enumerate u,t,p | tee $target-
 ### 9 - SOURCE CODE  <a name="src"></a>
 
 
-
+* Directory Listing
+* /.git
+`[gitdumper](https://github.com/arthaud/git-dumper)`
+* Show hidden content
+`[browser addon](https://github.com/33gl00/kadabra)`
+* Amazon AWS (S3) buckets
+`intext:NameofTheCompany inurl:amazonaws.com`
+* Azure Blobs
+`intext:NameofTheCompany inurl:blob.core.windows.net`
+* Code
+`[buckets](https://buckets.grayhatwarfare.com/)`
+`[grep.app](https://grep.app)`
+* Parse comment
+`[parserAcheck]https://pypi.org/project/comment-parser/`
 
 ***
 
 ### 10 - IMAGES ET METADATA  <a name="meta"></a>
 
+#### Scrap pictures
+```
+wget -nd -r -P /log/ -A jpeg,jpg,bmp,gif,png https://eegloo.net
+```
 
-
+#### exiftool
+```
+sudo apt install 
+```
+Extract Data 
+```
+exiftool -r -a -u -g1 ./folder/ > output.txt
+```
 
 ***
 
 ### 11 - ROBOTS AND SITEMAP  <a name="robot"></a>
 
-
+check `/robots.txt` and `/sitemap.xml`
 
 
 ***
 
 ### 12 - REVERSE FAVICON  <a name="favicon"></a>
 
+#### SHODAN Dorks
 
+#### Tools
 
+[favFreak](https://github.com/devanshbatham/FavFreak)
+````
+cat urls.txt | python3 favfreak --shodan -o output
+````
 
 ***
 
 ### 13 - REVERSE COPYRIGHT  <a name="copyright"></a>
 
-
-
+You can Google Fu :   
+   
+● Copyright text   
+● Terms of service text   
+● Privacy policy text   
+   
+From a main target to glean related   
 
 ***
 
 ### 14 - GATHER  <a name="gather"></a>
 
+[builtWith.com](https://builtwith.com/)
 
+[domain.glass](https://domain.glass)
 
 
 ***
 
-### 15 - SOCIETE  <a name="society"></a>
+### 15 - SOCIETY  <a name="society"></a>
 
 
+Job postings to understand the technologies and infrastructure used within the organization.
 
+- [pappers.fr](https://www.pappers.fr/)  
+- [societe.ninja](https://www.societe.ninja/)  
+  
 
 ***
 
