@@ -67,16 +67,16 @@ curl -s https://crt.sh/\?q\=eegloo.net\&output\=json | jq . | grep name | cut -d
 
 #### Dorks
 ```
- site:*.la_target.net
+ site:*.eegloo.net
 ```
 ```
- site:*.*.la_target.net
+ site:*.*.eegloo.net
 ```
 
 #### Tools
 [theHarvester](https://github.com/laramies/theHarvester)
 ```
-python3 theHarvester.py -d la_target.net -b all -l 200
+python3 theHarvester.py -d eegloo.net -b all -l 200
 ```
 
 [DNSrecon](https://github.com/darkoperator/dnsrecon)
@@ -94,8 +94,8 @@ dnsrecon  -d  domainName  -t  axfr
 
 [RapidDns](https://rapiddns.io/)
 
-#### hackerTarget
-[site](https://hackertarget.com)
+[HackerTarger](https://hackertarget.com)
+
 ```
 curl https://api.hackertarget.com/reverseiplookup/?q=42.42.42.42
 ```
@@ -105,13 +105,86 @@ curl https://api.hackertarget.com/reverseiplookup/?q=42.42.42.42
 ### 6 - SCAN  <a name="scan"></a>
 
 #### PORTS
+##### Nmap
+###### Usage
+
+* Standard :
+```
+sudo nmap -sS -Pn 42.42.42.42 -o scanREPORT.txt
+```
+* Focus port & Check service version :
+```
+sudo nmap -sVC -Pn -p 22 42.42.42.42
+```
+* Complete :
+```
+sudo nmap -sVC -Pn -p- -t0 -T5 42.42.42.42 -oA scanREPORT
+```
+* IPs from file : `-iL fichier.txt`
+<img width="893" alt="MEMO_NMAP_OPTION" src="https://github.com/33gl00/redTEAM/assets/148620820/51d14c11-11ce-493c-97f1-7f0075f6bb98">
+
+* GUI : `sudo apt install zenmap`
+
+###### PORTS
+* TOP 100 ports : `-F`
+* TOP N ports : `--top-ports=1042`
+* Check all ports : `-p-` or `-p 1-65535`
+
+###### MODE
+* No ping discovery : `-P0` or `-Pn` 
+* Dection service : `-sV`
+* More aggressiv `-sV --version-intensity 5`
+* Request timing : `-T1` > `-T5`
+* Timing between ports check : `-t0`  `-t5`
+
+###### Range 
+* IPs : `192.168.1.1-20`  
+* Subnet: `192.168.1.0/24`  
+
+###### Report 
+* Standard : `-oN NomDuFichier.txt`
+* Save in xml : `-oX NomDuFichier`
+* Save for grep : `-oG NomDuFichier`
+* Save in all format : `-oA NomDuFichier`
+
+###### Firewall 
+* Aucun bit : `-sN 192.168.1.1`  (l'en-tête de l'indicateur TCP est 0)
+* 0nly TCP FIN bit : `-sF 192.168.1.1`
+* Drapeaux FIN, PSH et URG : `-sX 192.168.1.1` (arbe de noel)
 
 #### VULN
 
-#### URL
+##### Nikto
+```
+target=42.42.42.42; nikto -h http://$target:80 | tee $target-nikto
+```
+##### SkipFish
+Scanner de vulnérabilité pour les sites web, il est open-source et est développé en C par Google
 
+* basic scan
+```
+skipfish -o out_dir https://www.eegloo.net
+```
+* With cookie to access authentificated pages
+```
+skipfish -o out_dir -I urls_to_scan -X urls_not_to_scan -C cookie1=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -C cookie2=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  https://www.eegloo.net
+```
+
+#### URL
+##### DirSearch
+
+[src](https://github.com/maurosoria/dirsearch)
+```python
+python3 dirsearch.py -e* --exclude-status=404 -w '<dico>' -u https://eegloo.net --random-agent -o <output file>
+```
+##### WP scan
+[src](https://github.com/)
+```
+target=10.0.0.1; wpscan --url http://$target:80 --enumerate u,t,p | tee $target-wpscan-enum
+```
 #### LFI
 
+[memo](https://book.hacktricks.xyz/pentesting-web/file-inclusion)
 
 ***
 
@@ -123,8 +196,8 @@ curl https://api.hackertarget.com/reverseiplookup/?q=42.42.42.42
 ***
 
 ### 8 - ARCHIVES  <a name="cache"></a>
-
-
+#### WayBack Machine
+[archive.org](https://archive.org/web/)
 
 
 ***
