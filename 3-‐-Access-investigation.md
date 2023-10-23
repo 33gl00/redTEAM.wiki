@@ -4,7 +4,7 @@
 ## STEPS
 
 1. [USER](#user)   
-> [whoamI](#whoami)    
+> [who](#whoami)    
 > [session](#session)    
 > [sudoers](#sudoers)    
 2. [SYSTEM](#sys) 
@@ -34,14 +34,14 @@
 > [history](#history)    
 > [press papier](#cc)    
 > [credentials cached](#cache)    
-> [cookies](#cookie)     
+> [cookie](#cookie)     
 > [prompt](#shell)     
 
 ***
 ***
 
 ### 1. USER    <a name="user"></a>
-###### whoamI  <a name="whoami"></a>
+###### who  <a name="whoami"></a>
 ```echo %username%```     
 ```net users``` or ```dir C:\Users``` or ```whoami /all```  
  or
@@ -101,7 +101,7 @@ Get-ChildItem 'C:\Program Files', 'C:\Program Files (x86)' | ft Parent,Name,Last
 ### 3. NETWORK  <a name="network"></a>
 
 ###### FireWall  <a name="fw"></a>
-`netsh firewall show state`
+`netsh firewall show state`    
 `netsh firewall show config`
 ###### Host  <a name="host"></a>
 `type C:\Windows\System32\drivers\etc\hosts`
@@ -149,7 +149,7 @@ powershell -command "Get-Clipboard"
 > Extract session cookie from browser
 ###### prompt  <a name="shell"></a>
 > "Windows Help and Support" (Windows + F1), search for "command prompt", click on "Click to open Command Prompt"    
-    
+
   > C:\Windows\System32\bash.exe    
   > C:\Windows\System32\wsl.exe
 
