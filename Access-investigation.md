@@ -3,69 +3,153 @@
 
 ## STEPS
 
+1. [USER](#user)   
+> [whoamI](#whoami)    
+> [session](#session)    
+> [sudoers](#sudoers)    
+2. [SYSTEM](#sys) 
+> [OS](#os)    
+> [VAR ENV](#env)    
+> [SERVICES](#service)     
+> [PROCESSUS](#proc)    
+> [DRIVERS](#driver)    
+> [APPLICATIONS](#app)    
+> [FILES](#file)    
+> [CRONTAB](#cron)    
+3. [NETWORK](#network) 
+> [FireWall](#fw)    
+> [HOST](#host)    
+> [DNS](#dns)    
+> [ARP](#arp)    
+> [ROUTES](#route)    
+> [PORTS](#port)     
+4. [PASSWORD](#passwd) 
+> [policy](#policy)    
+> [browser](#nav)    
+> [save in memory](#memory)    
+> [fichiers](#passwdfile)    
+> [SAM](#sam)    
+> [Golden Ticket](#ticket)    
+5. [TRUC DE SIOUX](#sioux) 
+> [history](#history)    
+> [press papier](#cc)    
+> [credentials cached](#cache)    
+> [cookies](#cookie)     
+> [prompt](#shell)     
 
-1. [USER](#)   
-> [whoamI](#)    
-> [current connected ?](#)    
-> [sudoers](#)    
-2. [SYS](#) 
-> [OS](#)    
-> [VAR ENV](#)    
-> [SERVICES](#)     
-> [PROCESSUS](#)    
-> [APP](#)    
-> [FILES](#)    
-> [CRONTAB](#)    
-3. [NETWORK](#) 
-> [FW](#)    
-> [HOST](#)    
-> [DNS](#)    
-> [ARP](#)    
-> [ROUTES](#)    
-> [PORTS](#)     
-4. [PASSWORD](#) 
-> [navigateurs](#)    
-> [save in memory](#)    
-> [fichiers](#)    
-> [SAM ?](#)    
-> [Golden Ticket ?](#)    
-5. [TRUC DE SIOUX](#) 
-> [history](#)    
-> [press papier](#)    
-> [credentials cached](#)    
-> [prompt](#)     
+***
+***
+
+### 1. USER    <a name="user"></a>
+###### whoamI  <a name="whoami"></a>
+```echo %username%```     
+```net users``` or ```dir C:\Users``` or ```whoami /all```  
+ or
+```
+Get-ChildItem C:\Users -Force | select Name
+```
+###### session <a name="session"></a>
+```qwinsta```
+###### sudoers  <a name="sudoers"></a>
+> ?
 
 ***
 
+### 2. SYSTEM  <a name="sys"></a>
 
-### USER    <a name=""></a>
-#### whoamI  <a name=""></a>
-#### current connected ?  <a name=""></a>
-#### sudoers  <a name=""></a>
-### SYS  <a name=""></a>
-#### OS  <a name=""></a>
-#### VAR ENV  <a name=""></a>
-#### SERVICES   <a name=""></a>
-#### PROCESSUS  <a name=""></a>
-#### APP  <a name=""></a>
-#### FILES  <a name=""></a>
-#### CRONTAB  <a name=""></a>
-### NETWORK  <a name=""></a>
-#### FW  <a name=""></a>
-#### HOST  <a name=""></a>
-#### DNS  <a name=""></a>
-#### ARP  <a name=""></a>
-#### ROUTES  <a name=""></a>
-#### PORTS   <a name=""></a>
-### PASSWORD  <a name=""></a>
-#### navigateurs  <a name=""></a>
-#### save in memory  <a name=""></a>
-#### fichiers  <a name=""></a>
-#### SAM ?  <a name=""></a>
-#### Golden Ticket ?  <a name=""></a>
-### TRUC DE SIOUX  <a name=""></a>
-##### history  <a name=""></a>
-##### press papier  <a name=""></a>
-##### credentials cached  <a name=""></a>
-##### prompt  <a name=""></a>
-> open via help windows ou uri
+###### OS  <a name="os"></a>
+`systeminfo`
+```
+systeminfo | findstr /B /C:"Nom" /C:"Version" /C:"Domaine"
+```
+```
+systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
+```
+###### VAR ENV  <a name="env"></a>
+`dir env:`
+```
+Get-ChildItem Env: | ft Key,Value
+```
+###### SERVICES   <a name="service"></a>
+> tasklist /SVC
+`net start`   
+`Get-Service`   
+###### PROCESSUS  <a name="proc"></a>
+> tasklist /SVC
+```???```
+###### DRIVERS  <a name="driver"></a>
+```
+Get-PSDrive | where {$_.Provider -like "Microsoft.PowerShell.Core\FileSystem"}| ft Name,Root
+```
+###### APPLICATIONS  <a name="app"></a>
+```
+Get-ChildItem 'C:\Program Files', 'C:\Program Files (x86)' | ft Parent,Name,LastWriteTime
+```
+```
+Get-ChildItem 'C:\Program Files', 'C:\Program Files (x86)' | ft Parent,Name,LastWriteTime
+```
+###### FILES  <a name="files"></a>
+```
+```
+
+###### CRONTAB  <a name="cron"></a>
+```
+```
+
+***
+
+### 3. NETWORK  <a name="network"></a>
+
+###### FireWall  <a name="fw"></a>
+`netsh firewall show state`
+`netsh firewall show config`
+###### Host  <a name="host"></a>
+`type C:\Windows\System32\drivers\etc\hosts`
+###### DNS  <a name="dns"></a>
+###### ARP  <a name="arp"></a>
+`arp -A`
+###### Routes  <a name="route"></a>
+`route print`
+```
+Get-NetRoute -AddressFamily IPv4 | ft DestinationPrefix,NextHop,RouteMetric,ifIndex
+```
+###### Ports   <a name="port"></a>
+`netstat -ano`
+
+
+***
+
+### 4. PASSWORD  <a name=""></a>
+
+###### policy  <a name="policy"></a>
+`net accounts`
+###### navigateurs  <a name=""></a>
+> ??? chemin vers les fichiers de pass
+###### credentials from memory  <a name=""></a>
+`cmdkey /list`
+###### fichiers  <a name="passwdFile"></a>
+```
+findstr /si password *.xml *.ini *.txt
+```
+```
+dir /s *pass* == *cred* == *vnc* == *.config*
+```
+###### SAM <a name="sam"></a>
+###### Golden Ticket <a name="ticket"></a>
+
+***
+
+### 5. TRUC DE SIOUX  <a name="sioux"></a>
+
+###### history  <a name="history"></a>
+cat (Get-PSReadlineOption).HistorySavePath
+###### Clipboard  <a name="cc"></a>
+powershell -command "Get-Clipboard"
+######  cookies  <a name="cookie"></a>
+> Extract session cookie from browser
+###### prompt  <a name="shell"></a>
+> "Windows Help and Support" (Windows + F1), search for "command prompt", click on "Click to open Command Prompt"    
+    
+  > C:\Windows\System32\bash.exe    
+  > C:\Windows\System32\wsl.exe
+
