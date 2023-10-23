@@ -1,3 +1,4 @@
+
 # REDTEAM INVESTIGATION
 _Documentation, tips and pentest's methodology_   
 
@@ -32,7 +33,7 @@ _Documentation, tips and pentest's methodology_
     1. DISK
     2. TSE
 
-## Access investigation
+## ACCESS investigation
 
 1. USER
 - whoami
@@ -67,3 +68,4 @@ _Documentation, tips and pentest's methodology_
 - credentials cached
 - cookie
 - prompt
+
