@@ -152,4 +152,5 @@ powershell -command "Get-Clipboard"
 
   > C:\Windows\System32\bash.exe    
   > C:\Windows\System32\wsl.exe
-
+###### Bin
+> check deleted files 
