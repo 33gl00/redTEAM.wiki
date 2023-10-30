@@ -88,8 +88,7 @@ Get-ChildItem Env: | ft Key,Value
 ![linux](https://github.com/33gl00/redTEAM/assets/148620820/e39e926a-699d-4295-8749-e26d84f2a380)   
 ###### PROCESSUS  <a name="proc"></a>
 ![img](https://github.com/33gl00/redTEAM/assets/148620820/c558927d-9ff7-4d73-8108-1886875f94c0)   
-> tasklist /SVC
-```???```   
+> tasklist /SVC ?
 ![linux](https://github.com/33gl00/redTEAM/assets/148620820/e39e926a-699d-4295-8749-e26d84f2a380)   
 ###### DRIVERS  <a name="driver"></a>
 ![img](https://github.com/33gl00/redTEAM/assets/148620820/c558927d-9ff7-4d73-8108-1886875f94c0)   
@@ -158,7 +157,7 @@ Get-NetRoute -AddressFamily IPv4 | ft DestinationPrefix,NextHop,RouteMetric,ifIn
 ![img](https://github.com/33gl00/redTEAM/assets/148620820/c558927d-9ff7-4d73-8108-1886875f94c0)   
 `net accounts`
 ###### navigateurs  <a name=""></a>
-![img](https://github.com/33gl00/redTEAM/assets/148620820/c558927d-9ff7-4d73-8108-1886875f94c0)   
+![img](https://github.com/33gl00/redTEAM/assets/148620820/c558927d-9ff7-4d73-8108-1886875f94c0)
 ![linux](https://github.com/33gl00/redTEAM/assets/148620820/e39e926a-699d-4295-8749-e26d84f2a380)
 ![apple](https://github.com/33gl00/redTEAM/assets/148620820/f3ed7f31-2cc1-4686-b729-82811d81b68e)   
 
