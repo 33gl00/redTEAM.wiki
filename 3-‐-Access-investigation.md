@@ -36,6 +36,7 @@
 > [credentials cached](#cache)    
 > [cookie](#cookie)     
 > [prompt](#shell)     
+> [corbeille](#bin)     
 
 ***
 ***
@@ -119,25 +120,25 @@ Get-ChildItem 'C:\Program Files', 'C:\Program Files (x86)' | ft Parent,Name,Last
 ```
 ```   
 ![linux](https://github.com/33gl00/redTEAM/assets/148620820/e39e926a-699d-4295-8749-e26d84f2a380)   
-- find in files
-`find . -name "*.java" -type f -exec fgrep -iHn "textToFind" {} \;`
-`find . -regex ".*\.\(c\|java\)" -type f -exec fgrep -iHn "textToFind" {} \;`
-`find / -maxdepth 4 -name *.conf -type f -exec grep -Hn "textToFind" {} \; 2>/dev/null`
-- SUID files owned by root
-`find / -uid 0 -perm -4000 -type f 2>/dev/null`
-- SUID files owned by root and world readable
-`find / -uid 0 -perm -u=s,o=r -type f -exec ls -la {} \; 2> /dev/null`
-- SUID files
-`find / -perm -4000 -type f 2>/dev/null`
-- world writable directories
-`find / -perm -2 -type d 2>/dev/null`
+- find in files   
+`find . -name "*.java" -type f -exec fgrep -iHn "textToFind" {} \;`    
+`find . -regex ".*\.\(c\|java\)" -type f -exec fgrep -iHn "textToFind" {} \;`    
+`find / -maxdepth 4 -name *.conf -type f -exec grep -Hn "textToFind" {} \; 2>/dev/null`   
+- SUID files owned by root   
+`find / -uid 0 -perm -4000 -type f 2>/dev/null`    
+- SUID files owned by root and world readable    
+`find / -uid 0 -perm -u=s,o=r -type f -exec ls -la {} \; 2> /dev/null`    
+- SUID files     
+`find / -perm -4000 -type f 2>/dev/null`   
+- world writable directories     
+`find / -perm -2 -type d 2>/dev/null`    
+ 
+- find passwords in files and ignore errors and filter out the proc and other folders    
+`find . ! -path "*/proc/*" -type f -name "*" -exec fgrep -iHn password {} \;`     
+`find . -type f \( -iname \*.conf -o -iname \*.cfg -o -iname \*.xml -o -iname \*.ini -o -iname \*.json -o -iname \*.sh -o -iname \*.pl -o -iname \*.py \) -exec fgrep -iHn password {} \; 2> /dev/null`   
 
-- find passwords in files and ignore errors and filter out the proc and other folders
-`find . ! -path "*/proc/*" -type f -name "*" -exec fgrep -iHn password {} \;`
-`find . -type f \( -iname \*.conf -o -iname \*.cfg -o -iname \*.xml -o -iname \*.ini -o -iname \*.json -o -iname \*.sh -o -iname \*.pl -o -iname \*.py \) -exec fgrep -iHn password {} \; 2> /dev/null`
-
-- find using several patterns read from file (patterns are delimited by new line)
-`find . -type f -exec grep -iHFf patterns.txt {} \;`
+- find using several patterns read from file (patterns are delimited by new line)    
+`find . -type f -exec grep -iHFf patterns.txt {} \;`    
 
 ###### CRONTAB  <a name="cron"></a>   
 ![linux](https://github.com/33gl00/redTEAM/assets/148620820/e39e926a-699d-4295-8749-e26d84f2a380)   
@@ -207,11 +208,11 @@ findstr /si password *.xml *.ini *.txt
 dir /s *pass* == *cred* == *vnc* == *.config*
 ```   
 ![linux](https://github.com/33gl00/redTEAM/assets/148620820/e39e926a-699d-4295-8749-e26d84f2a380)   
-- find password keyword in small files   
-`find . -type f -size -512k -exec fgrep -iHn password {} \;`
+- find password keyword in small files     
+`find . -type f -size -512k -exec fgrep -iHn password {} \;`    
 
-- reverse java jar files and find passwords there  
-`find . -name "*.jar" -type f -exec ~/jd-cli/jd-cli -oc -l -n -st {} \; | egrep -i -e "Location:" -e "password" | uniq`
+- reverse java jar files and find passwords there    
+`find . -name "*.jar" -type f -exec ~/jd-cli/jd-cli -oc -l -n -st {} \; | egrep -i -e "Location:" -e "password" | uniq`   
 ###### SAM <a name="sam"></a>
 ![img](https://github.com/33gl00/redTEAM/assets/148620820/c558927d-9ff7-4d73-8108-1886875f94c0)   
 ###### Golden Ticket <a name="ticket"></a>
@@ -237,7 +238,7 @@ powershell -command "Get-Clipboard"
 
   > C:\Windows\System32\bash.exe    
   > C:\Windows\System32\wsl.exe
-###### Bin
+###### Bin <a name="bin"></a>
 > check deleted files 
 ![img](https://github.com/33gl00/redTEAM/assets/148620820/c558927d-9ff7-4d73-8108-1886875f94c0)      
 ![linux](https://github.com/33gl00/redTEAM/assets/148620820/e39e926a-699d-4295-8749-e26d84f2a380)   
