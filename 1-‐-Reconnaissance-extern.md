@@ -124,11 +124,12 @@ sudo nmap -sVC -Pn -p- -t0 -T5 42.42.42.42 -oA scanREPORT
 * IPs from file : `-iL fichier.txt`
 <img width="893" alt="MEMO_NMAP_OPTION" src="https://github.com/33gl00/redTEAM/assets/148620820/51d14c11-11ce-493c-97f1-7f0075f6bb98">
 
+###### SCOPE
 * TOP 100 ports : `-F`
 * TOP N ports : `--top-ports=1042`
 * Check all ports : `-p-` or `-p 1-65535`
 ###### GUI
- `sudo apt install zenmap`
+ ```sudo apt install zenmap```
 
 ###### MODE
 * No ping discovery : `-P0` or `-Pn` 
@@ -199,6 +200,10 @@ target=10.0.0.1; wpscan --url http://$target:80 --enumerate u,t,p | tee $target-
 
 ### 7 - OSINT   <a name="osint"></a>
 
+
+
+> Google Analytics ID or the same Adsense ID
+> Identique == rapprochement src   
 
 [osint.industries](https://osint.industries/)
 
